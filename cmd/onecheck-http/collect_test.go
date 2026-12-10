@@ -110,6 +110,24 @@ func TestHTTPTLSExpiry(t *testing.T) {
 	}
 }
 
+func TestHTTPTLSServerName(t *testing.T) {
+	var serverName string
+	srv := httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		serverName = r.TLS.ServerName
+		_, _ = w.Write([]byte("ok"))
+	}))
+	defer srv.Close()
+
+	if _, err := run(t, map[string]any{
+		"url": srv.URL, "server_name": "site.example", "insecure_skip_verify": true,
+	}, 1024); err != nil {
+		t.Fatal(err)
+	}
+	if serverName != "site.example" {
+		t.Errorf("TLS server name = %q, want site.example", serverName)
+	}
+}
+
 func TestHTTPConnError(t *testing.T) {
 	srv := httptest.NewServer(http.NotFoundHandler())
 	url := srv.URL

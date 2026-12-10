@@ -22,6 +22,7 @@ type params struct {
 	Body               string            `json:"body"`
 	FollowRedirects    *bool             `json:"follow_redirects"`
 	InsecureSkipVerify bool              `json:"insecure_skip_verify"`
+	ServerName         string            `json:"server_name"`
 }
 
 func collect(ctx context.Context, req module.Request) (map[string]any, error) {
@@ -103,7 +104,10 @@ func requestError(err error) error {
 func client(p params) *http.Client {
 	transport := http.DefaultTransport.(*http.Transport).Clone()
 	transport.DisableKeepAlives = true
-	transport.TLSClientConfig = &tls.Config{InsecureSkipVerify: p.InsecureSkipVerify} //nolint:gosec // opt-in per rule
+	transport.TLSClientConfig = &tls.Config{ //nolint:gosec // opt-in per rule
+		InsecureSkipVerify: p.InsecureSkipVerify,
+		ServerName:         p.ServerName,
+	}
 	c := &http.Client{Transport: transport}
 	if p.FollowRedirects != nil && !*p.FollowRedirects {
 		c.CheckRedirect = func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }

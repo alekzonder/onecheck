@@ -18,7 +18,8 @@ const paramsSchema = `{
     "headers": {"type": "object", "additionalProperties": {"type": "string"}, "description": "request headers"},
     "body": {"type": "string", "description": "request body"},
     "follow_redirects": {"type": "boolean", "description": "follow redirects, default true"},
-    "insecure_skip_verify": {"type": "boolean", "description": "do not verify the TLS certificate, default false"}
+    "insecure_skip_verify": {"type": "boolean", "description": "do not verify the TLS certificate, default false"},
+    "server_name": {"type": "string", "description": "TLS server name for SNI and certificate verification, default host of URL"}
   }
 }`
 
