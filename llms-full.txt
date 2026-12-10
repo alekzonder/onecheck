@@ -2734,9 +2734,12 @@ Makes one HTTP or HTTPS request.
 | `body` | no | | request body |
 | `follow_redirects` | no | `true` | follow redirects; with `false` the redirect response itself is returned |
 | `insecure_skip_verify` | no | `false` | do not verify the server's TLS certificate |
+| `server_name` | no | host of `url` | TLS server name for SNI and certificate verification |
 
 The request is limited by the rule's `timeout`. Proxy settings are taken from
 the usual `HTTP_PROXY` / `HTTPS_PROXY` / `NO_PROXY` environment variables.
+When `server_name` differs from the host of `url`, set the HTTP `Host` header
+separately if the server routes virtual hosts by it.
 
 Secrets can be passed through the environment, see
 [Configuration](/configuration#environment-variables-in-params):
